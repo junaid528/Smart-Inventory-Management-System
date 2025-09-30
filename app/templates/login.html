@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Inventory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: url('https://i.pinimg.com/474x/f8/8a/c2/f88ac2a50463c45bf24b720786713016.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .welcome-header {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c6e49;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: #2c6e49;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            font-size: 1rem;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 10px;
+            font-size: 0.9rem;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #2c6e49;
+            box-shadow: 0 0 8px rgba(44, 110, 73, 0.5);
+        }
+
+        button {
+            background: linear-gradient(45deg, #88b04b, #4caf50);
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #4caf50, #88b04b);
+        }
+
+        p {
+            color: #333;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        p a {
+            color: #2c6e49;
+            text-decoration: none;
+        }
+
+        p a:hover {
+            text-decoration: underline;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .forgot-password a {
+            color: #2c6e49;
+            text-decoration: none;
+        }
+
+        .forgot-password a:hover {
+            color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-header">Welcome Back to the Smart Inventory Management System</div>
+    <div class="form-container">
+        <h1>Login to Your Account</h1>
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <div class="input-group">
+                <label for="user_type">User Type</label>
+                <select id="user_type" name="user_type" required>
+                    <option value="customer">Customer</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="input-group" id="admin_security_code_container" style="display: none;">
+                <label for="admin_security_code">Admin Security Code</label>
+                <input type="password" id="admin_security_code" name="admin_security_code" placeholder="Enter admin security code">
+            </div>
+            <button type="submit">Login</button>
+            <div class="forgot-password">
+                <a href="/forgot-password">Forgot Password?</a>
+            </div>
+            <p>Don't have an account? <a href="/register">Register</a></p>
+        </form>
+    </div>
+    <script>
+        document.getElementById('user_type').addEventListener('change', function() {
+            var userType = this.value;
+            var adminSecurityCodeContainer = document.getElementById('admin_security_code_container');
+            adminSecurityCodeContainer.style.display = userType === 'admin' ? 'block' : 'none';
+        });
+    </script>
+</body>
+</html>

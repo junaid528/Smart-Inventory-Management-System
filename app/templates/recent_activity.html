@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Activity - Smart Inventory</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://i.pinimg.com/474x/f8/8a/c2/f88ac2a50463c45bf24b720786713016.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+        }
+
+        header {
+            background-color: rgba(44, 110, 73, 0.9);
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #2c6e49;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #2c6e49;
+            padding-bottom: 8px;
+        }
+
+        .section h2 img {
+            width: 30px;
+            height: 30px;
+        }
+
+        .activity-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .activity-item {
+            background: #f0f7f4;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-item img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .activity-item .details {
+            flex-grow: 1;
+        }
+
+        .activity-item .details p {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .activity-item .details a {
+            text-decoration: none;
+            color: #2c6e49;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .activity-item .details a:hover {
+            color: #4caf50;
+        }
+    </style>
+</head>
+<body>
+    <header>📊 Recent Activities</header>
+
+    <div class="container">
+
+        <!-- Personalized User Activities -->
+        <div class="section">
+            <h2><img src="https://img.icons8.com/ios-filled/50/2c6e49/checklist.png" alt="Icon"> Personalized User Activities</h2>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <img src="https://img.icons8.com/ios-filled/50/2c6e49/order-history.png" alt="Order">
+                    <div class="details">
+                        <p>Recent Order: <a href="#">Order #12345</a> - Delivered on Dec 10</p>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <img src="https://img.icons8.com/color/50/2c6e49/like.png" alt="Saved Items">
+                    <div class="details">
+                        <p>Saved Items: <a href="#">Your Favorite Sneakers</a> - Price dropped!</p>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <img src="https://img.icons8.com/ios-filled/50/2c6e49/visible.png" alt="Viewed Items">
+                    <div class="details">
+                        <p>Viewed Items: <a href="#">Wireless Earbuds</a></p>
+                    </div>
+                </li>
+                <li class="activity-item">
+                    <img src="https://img.icons8.com/ios-filled/50/2c6e49/shopping-cart.png" alt="Cart Updates">
+                    <div class="details">
+                        <p>Cart Updates: 3 items waiting in your cart!</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Promotions and Discounts -->
+        <div class="section">
+            <h2><img src="https://img.icons8.com/ios-filled/50/2c6e49/discount.png" alt="Icon"> Promotions and Discounts</h2>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <img src="https://img.icons8.com/ios-filled/50/2c6e49/sale.png" alt="Deals">
+                    <div class="details">
+                        <p>Exclusive Deals: 20% off on electronics! Ends in 3 hours.</p>
+                    </div>
+                </li>
+        <li class="activity-item">
+    <img src="https://img.icons8.com/ios-filled/50/2c6e49/in-stock.png" alt="">
+    <div class="details">
+        <p>Back in Stock Alerts: <a href="#">Gaming Laptop</a> is back in stock!</p>
+    </div>
+</li>
+
+
+            </ul>
+        </div>
+
+        <!-- Notifications -->
+        <div class="section">
+            <h2><img src="https://img.icons8.com/ios-filled/50/2c6e49/notification.png" alt="Notifications"></h2>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <img src="https://img.icons8.com/ios-filled/50/2c6e49/low-price.png" alt="Price Drops">
+                    <div class="details">
+                        <p>Price Drops: The price of your saved item, <a href="#">4K Smart TV</a>, dropped by $50!</p>
+                    </div>
+                </li>
+                  <li class="activity-item">
+        <img src="https://img.icons8.com/ios-filled/50/2c6e49/discount.png" alt="Sales">
+        <div class="details">
+            <p>Sales Alert: <a href="#">Winter Collection</a> now available at 30% off!</p>
+        </div>
+    </li>
+        </div>
+    </div>
+</body>
+</html>
